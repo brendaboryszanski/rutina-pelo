@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mi rutina de pelo</title>
+<style>
+:root{
+  --bg:#faf7f5; --card:#fff; --ink:#241c26; --muted:#6f6472;
+  --line:#e8e0e6; --accent:#8c5a7d; --accent-soft:#f3e9ef;
+  --good:#3f7d5c; --good-soft:rgba(63,125,92,.12);
+  --warn:#b06a2c; --warn-soft:rgba(176,106,44,.12);
+  --bad:#a8404a; --bad-soft:rgba(168,64,74,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141018; --card:#1e1824; --ink:#f0e9f0; --muted:#a79bab;
+    --line:#302838; --accent:#d9a3c4; --accent-soft:#2a2032;
+    --good:#7fc7a0; --good-soft:rgba(127,199,160,.13);
+    --warn:#e0a566; --warn-soft:rgba(224,165,102,.13);
+    --bad:#e28b93; --bad-soft:rgba(226,139,147,.13);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:0 0 100px;
+}
+header{padding:20px 18px 12px}
+h1{margin:0;font-size:24px;letter-spacing:-.4px}
+.sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+nav{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);
+  display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 12px;gap:7px;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);padding:9px 15px;border-radius:999px;
+  font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;
+}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){nav button.on{color:#1a1420}}
+
+main{padding:16px 14px 0;max-width:720px;margin:0 auto}
+section{display:none;animation:fade .18s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 16px;margin-bottom:13px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent);margin:26px 0 11px}
+h2:first-child{margin-top:4px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 9px}
+.card p:last-child{margin-bottom:0}
+small{color:var(--muted);font-size:13.5px;display:block}
+
+/* ---- HOME ---- */
+.hero{
+  background:linear-gradient(160deg,var(--accent-soft),transparent);
+  border:1px solid var(--line);border-radius:18px;
+  padding:20px 18px;margin-bottom:16px;
+}
+.hero .k{font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:700}
+.hero h2{margin:7px 0 4px;font-size:22px;text-transform:none;letter-spacing:-.3px;color:var(--ink)}
+.hero p{color:var(--muted);font-size:14.5px;margin:0}
+
+.choice{
+  width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;
+  padding:17px 18px;margin-bottom:11px;font-family:inherit;
+  color:var(--ink);cursor:pointer;display:block;
+}
+.choice.hi{border-color:var(--accent);border-width:2px;background:var(--accent-soft)}
+.choice .top{display:flex;align-items:center;gap:9px;margin-bottom:4px;flex-wrap:wrap}
+.choice .name{font-size:17.5px;font-weight:700}
+.choice .why{color:var(--muted);font-size:14px}
+.choice .arrow{float:right;color:var(--accent);font-size:19px;line-height:1}
+
+.status{display:flex;gap:10px;align-items:center;padding:12px 14px;
+  border-radius:13px;margin-bottom:11px;font-size:14.5px;border:1px solid var(--line);background:var(--card)}
+.status .dot{flex:0 0 9px;height:9px;border-radius:50%}
+.status.ok .dot{background:var(--good)} .status.ok{background:var(--good-soft);border-color:transparent}
+.status.due .dot{background:var(--warn)} .status.due{background:var(--warn-soft);border-color:transparent}
+
+/* ---- STEPS ---- */
+.bar{
+  position:sticky;top:52px;z-index:15;background:var(--bg);
+  padding:9px 0 11px;margin-bottom:4px;
+}
+.bar .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:10px}
+.bar .lbl{font-size:14px;font-weight:700}
+.bar .cnt{font-size:13px;color:var(--muted)}
+.track{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+
+.back{background:none;border:0;color:var(--accent);font:inherit;font-size:14.5px;
+  font-weight:600;padding:0 0 10px;cursor:pointer}
+
+.step{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:13px 15px;margin-bottom:9px;
+}
+.step .num{
+  flex:0 0 26px;height:26px;border-radius:9px;background:var(--accent-soft);
+  color:var(--accent);font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.step .body{flex:1;min-width:0}
+.t{font-weight:650;font-size:15.5px}
+.d{color:var(--muted);font-size:14px;margin-top:4px}
+.step.hl{border-color:var(--accent);background:var(--accent-soft)}
+.step.hl .num{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.step.hl .num{color:#1a1420}}
+
+.finish{
+  width:100%;padding:15px;border-radius:14px;border:0;
+  background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;margin:6px 0 10px;
+}
+@media (prefers-color-scheme:dark){.finish{color:#1a1420}}
+.ghost{
+  width:100%;padding:12px;border-radius:12px;border:1px dashed var(--line);
+  background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;margin-bottom:8px;
+}
+
+ul{margin:0;padding-left:19px}
+li{margin-bottom:7px} li:last-child{margin-bottom:0}
+.rule{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0;padding-bottom:0}
+.rule b{flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.p-good{background:var(--good-soft);color:var(--good)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)}
+.no{border-left:3px solid var(--bad)}
+.yes{border-left:3px solid var(--good)}
+.key{border-left:3px solid var(--accent);background:var(--accent-soft)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 18px 10px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mi rutina de pelo</h1>
+  <div class="sub" id="today"></div>
+</header>
+
+<nav>
+  <button class="on" data-t="hoy">Hoy</button>
+  <button data-t="reglas">Reglas</button>
+  <button data-t="prod">Productos</button>
+  <button data-t="fix">Si algo falla</button>
+  <button data-t="por">Por qué</button>
+</nav>
+
+<main>
+
+<!-- ============ HOY ============ -->
+<section id="hoy" class="on">
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="hero">
+      <div class="k">Te vas a bañar</div>
+      <h2 id="heroTitle">¿Qué toca hoy?</h2>
+      <p id="heroSub"></p>
+    </div>
+
+    <div id="statusBox"></div>
+    <div id="choices"></div>
+
+    <div id="prepooNote"></div>
+
+    <button class="ghost" onclick="undoWeekly()" id="undoBtn" style="display:none">
+      Lo marqué por error, deshacer
+    </button>
+  </div>
+
+  <!-- STEPS -->
+  <div id="run" style="display:none">
+    <button class="back" onclick="goHome()">‹ Volver</button>
+    <div class="bar"><div class="row"><span class="lbl" id="runTitle"></span></div></div>
+    <div id="steps"></div>
+    <button class="finish" id="finishBtn" onclick="finish()">Listo</button>
+  </div>
+</section>
+
+<!-- ============ REGLAS ============ -->
+<section id="reglas">
+  <h2>Sí</h2>
+  <div class="card yes">
+    <div class="rule"><b>Raya al costado</b><span>Siempre. Marcada en mojado.</span></div>
+    <div class="rule"><b>Pelo adelante</b><span>Sobre los hombros. Nunca atrás ni detrás de las orejas.</span></div>
+    <div class="rule"><b>Todo hacia abajo</b><span>Aplicar, secar, terminar.</span></div>
+    <div class="rule"><b>Más producto</b><span>Casi todo el frizz es falta de cantidad.</span></div>
+    <div class="rule"><b>Día húmedo</b><span>Más gel, y no rompas la costra.</span></div>
+    <div class="rule"><b>Gimnasio</b><span>Pelo atado, toalla en el respaldo de las máquinas.</span></div>
+    <div class="rule"><b>Noche</b><span>Funda de satén, moño alto flojo.</span></div>
+  </div>
+
+  <h2>No</h2>
+  <div class="card no">
+    <div class="rule"><b>Escrunchear</b><span>Comprime y encoge. Era la causa del puddle.</span></div>
+    <div class="rule"><b>Romper la costra en día húmedo</b><span>Destruís la protección que acabás de aplicar.</span></div>
+    <div class="rule"><b>Ponerte de cabeza</b><span>Máximo volumen y máximo encogimiento.</span></div>
+    <div class="rule"><b>Plopping</b><span>Es compresión disfrazada.</span></div>
+    <div class="rule"><b>Difusor con scrunch</b><span>Infla. Aire frío con tensión hacia abajo es otra cosa y sí sirve.</span></div>
+    <div class="rule"><b>Tocar mientras seca</b><span>Rompe el agrupamiento y aparece el frizz.</span></div>
+    <div class="rule"><b>Frotar con toalla</b><span>El pelo mojado es pelo frágil.</span></div>
+    <div class="rule"><b>Evitar siliconas</b><span>Están a tu favor, no en contra.</span></div>
+    <div class="rule"><b>Clarificar por calendario</b><span>Solo cuando el pelo se sienta cargado.</span></div>
+  </div>
+
+  <h2>Mitos que ya podés tirar</h2>
+  <div class="card">
+    <ul>
+      <li><b>Parabenos y siliconas hacen mal.</b> No. El "libre de" es marketing.</li>
+      <li><b>La proteína aprieta el rulo.</b> No. El encogimiento lo define el secado.</li>
+      <li><b>Secar al aire es lo más suave.</b> No. Más horas mojada es más daño en la corteza.</li>
+      <li><b>Me queda mejor sucio por el sebo.</b> No. Es producto residual del peinado anterior más la falta de volumen del lavado fresco.</li>
+      <li><b>Si me salteo la mascarilla tengo que hacer dos.</b> No. No se acumula. La hacés cuando puedas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PRODUCTOS ============ -->
+<section id="prod">
+  <h2>Lo que tenés</h2>
+  <table>
+    <tr><th>Producto</th><th>Cuándo</th></tr>
+    <tr><td><b>Capilatis C-Style</b><br><small>crema reactivadora</small></td><td>Cada lavado, paso 9 <span class="pill p-good">clave</span></td></tr>
+    <tr><td><b>Gel Fidelite Super Fix</b></td><td>Cada lavado, paso 11 <span class="pill p-good">clave</span></td></tr>
+    <tr><td><b>Sedal Rizos Obedientes</b><br><small>champú</small></td><td>Diluido en la botella, solo raíz</td></tr>
+    <tr><td><b>Sedal Rizos Obedientes</b><br><small>acondicionador</small></td><td>Cada lavado, solo el largo</td></tr>
+    <tr><td><b>Mascarilla La Puissance</b><br><small>hidratante</small></td><td>1 vez por semana</td></tr>
+    <tr><td><b>Mascarilla de reconstrucción</b><br><small>o queratina</small></td><td>1 vez por mes <span class="pill p-warn">optativa</span></td></tr>
+    <tr><td><b>Aceite de coco</b></td><td>Pre-poo semanal, pelo seco</td></tr>
+    <tr><td><b>Aceite de argán</b></td><td>Glasear al final, solo día seco</td></tr>
+  </table>
+
+  <h2>La botella de champú diluido</h2>
+  <div class="card">
+    <p>Botella aplicadora de pico fino (las de tintura). <b>Un tercio de champú Sedal, dos tercios de agua.</b></p>
+    <p>Es lo que hace posible lavar solo la raíz: menos producto, aplicado exactamente donde va, sin espuma de sobra.</p>
+    <small>La tenés armada siempre. Rellenala cuando se acabe.</small>
+  </div>
+
+  <h2>El tratamiento de proteína</h2>
+  <div class="card">
+    <p>Es una mascarilla con <b>proteínas hidrolizadas</b> (queratina, trigo, arroz, seda). Los fragmentos chicos entran en la fibra y rellenan los huecos del daño; los grandes forman película en la superficie. La hebra queda más resistente y se quiebra menos.</p>
+    <p>Es <b>distinta de la hidratante</b>: esa ablanda y da deslizamiento, esta da estructura.</p>
+    <p><b>¿Te conviene?</b> Optativa pero razonable: tus puntas están aclaradas por el sol, o sea porosas, y te duchás todos los días. Una vez por mes es mantenimiento sensato.</p>
+    <p><b>Cuál:</b> cualquiera que diga reconstrucción o queratina. Kativa, Fidelite Reconstructor, La Puissance Keratina, Bio Extratus Reconstrução. <b>5 a 10 minutos, no más.</b></p>
+    <small><b>Cómo calibrar:</b> puntas tipo paja o quebradizas, espaciá. Puntas blandas y elásticas en mojado, sumá.<br><br>
+    Y no, la proteína no aprieta el rulo. Eso es mito: el encogimiento lo define el secado.</small>
+  </div>
+
+  <h2>Por qué el Capilatis es el clave</h2>
+  <div class="card">
+    <p>Es el único que junta las tres cosas:</p>
+    <ul>
+      <li><b>VP/DMAPA Acrylates Copolymer</b>: polímero resistente a la humedad</li>
+      <li><b>Amodimethicone</b>: silicona que alisa, da brillo y no se acumula</li>
+      <li><b>Paraffinum liquidum</b>: peso, que es lo que alarga</li>
+    </ul>
+  </div>
+
+  <h2>Descartados</h2>
+  <div class="card no">
+    <p><b>Bekim Supreme Fixer</b> <span class="pill p-bad">no</span><br>Tiene Butylphenyl Methylpropional (Lilial), prohibido en la UE desde 2022 por toxicidad reproductiva. No se esquiva aplicándolo abajo.</p>
+    <p><b>Rich Cova</b> <span class="pill p-warn">solo día seco</span><br>Propilenglicol como segundo ingrediente bajo un film débil de celulosa. Falla justo en días húmedos.</p>
+    <p><b>Crema HAN</b> <span class="pill p-warn">reemplazada</span><br>Libre de siliconas, que para tu objetivo es desventaja.</p>
+  </div>
+
+  <h2>Al comprar cualquier gel</h2>
+  <div class="card">
+    <p><b>Buscá:</b> Polyacrylate-2 Crosspolymer, Acrylates Copolymer, VP/DMAPA Acrylates Copolymer, Polyquaternium-11/69/86</p>
+    <p><b>Evitá:</b> Butylphenyl Methylpropional, y alcohol denat en los primeros cinco</p>
+    <small>La glicerina no es buena ni mala: mirá en qué posición está y qué tan fuerte es el film que la sostiene.</small>
+  </div>
+</section>
+
+<!-- ============ FIX ============ -->
+<section id="fix">
+  <div class="card key">
+    <h3>Los primeros 2 o 3 lavados son calibración</h3>
+    <p>No juzgues el método por el primero.</p>
+  </div>
+  <table>
+    <tr><th>Si te queda</th><th>Ajustá</th></tr>
+    <tr><td><b>Frizz</b></td><td>Más producto. Casi siempre es esto.</td></tr>
+    <tr><td><b>Muy encogido</b></td><td>Más banding, más tiempo con las bandas, menos toqueteo.</td></tr>
+    <tr><td><b>Pesado o grasoso</b></td><td>Bajá el argán primero, después la crema. El gel casi nunca es el problema.</td></tr>
+    <tr><td><b>Duro y no te gusta</b></td><td>Glaseá con argán hacia abajo. Solo en día seco.</td></tr>
+    <tr><td><b>Raíz inflada</b></td><td>Alisá más en el paso 12 y no la toques después.</td></tr>
+    <tr><td><b>Picazón o granitos</b></td><td>Puede ser el conservante de algún producto. Suspendé y consultá.</td></tr>
+  </table>
+
+  <h2>El corte, cuando lo hagas</h2>
+  <div class="card">
+    <p>Es tu mayor palanca a largo plazo. Ningún producto arregla un problema de geometría.</p>
+    <p><b>Pedí:</b></p>
+    <ul>
+      <li>Capas largas</li>
+      <li>Descargue interno, sacar volumen desde adentro y no de la superficie</li>
+      <li>Corte híbrido: húmedo para la base y puntas limpias, seco para refinar rizo por rizo</li>
+      <li>Sacar 3 a 5 cm de puntas dañadas. Son la parte más ancha del triángulo</li>
+      <li>Seguís con el pelo largo</li>
+    </ul>
+    <small>Decile los objetivos con tus palabras: coronilla lisa, sin halo, silueta angosta, uso el pelo hacia un lado.</small>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ ============ -->
+<section id="por">
+  <h2>Las 5 verdades</h2>
+  <div class="card"><p><b>1. El frizz es humedad rompiendo puentes de hidrógeno.</b> El agua del aire entra en la fibra y rompe los enlaces que mantenían la forma. Cada pelo vuelve a lo suyo y se desincroniza de sus vecinos.</p></div>
+  <div class="card"><p><b>2. El gel no bloquea el agua: sujeta la fibra.</b> Por eso la costra es la protección, y romperla es lo que te devuelve el frizz.</p></div>
+  <div class="card"><p><b>3. La forma se fija durante todo el secado.</b> Lo que sostiene el pelo mientras pasa de mojado a seco define si queda largo o encogido. Por eso el banding gana a cualquier técnica de manos: actúa durante horas, no treinta segundos.</p></div>
+  <div class="card"><p><b>4. Todo hacia abajo.</b> Scrunch comprime y encoge. Deslizar hacia abajo estira.</p></div>
+  <div class="card"><p><b>5. Cuero cabelludo y largos son dos cosas distintas.</b> El cuero cabelludo necesita limpieza frecuente. El largo necesita que lo dejes en paz.</p></div>
+
+  <h2>Tu pelo</h2>
+  <div class="card">
+    <p>Ondulado-rizado 2c/3a, largo, denso. Patrón desparejo: más lacio arriba, más rizado en las capas de abajo. Puntas aclaradas por el sol, o sea porosas.</p>
+    <p><b>Querés:</b> raíz lisa y brillante, onda definida y alargada, pelo adelante y a un costado, que aguante días húmedos.</p>
+    <p><b>No querés:</b> halo de pelitos parados, triángulo que se ensancha abajo, rulo apretado y encogido.</p>
+  </div>
+
+  <h2>Qué tan sólido es cada consejo</h2>
+  <div class="card">
+    <p><span class="pill p-good">evidencia</span> Mecanismo del frizz, qué polímeros resisten humedad, seguridad de siliconas y parabenos, prohibición del Lilial, coco sí y argán no para penetrar, frecuencia de lavado.</p>
+    <p><span class="pill p-warn">plausible</span> Que el scrunch encoge, que el pelo chorreando agrupa mejor, la regla del punto de rocío con la glicerina.</p>
+    <p><span class="pill p-bad">folclore</span> El vocabulario curly girl como sistema, la dicotomía proteína contra hidratación, la superioridad del DevaCut, clarificar cada 3 semanas.</p>
+  </div>
+</section>
+
+<footer>Guardala en la pantalla de inicio:<br>Compartir → Agregar a inicio</footer>
+</main>
+
+<script>
+/* ---------- state ---------- */
+var KEY='rutina-pelo-v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();
+
+function ymd(d){d=d||new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function daysSince(s){if(!s)return null;
+  var a=new Date(s+'T00:00:00'),b=new Date(ymd()+'T00:00:00');
+  return Math.round((b-a)/86400000);}
+
+S.mode=null;
+
+/* ---------- steps ---------- */
+var BASE=[
+ ['1','1','Mojá bien, un minuto largo','Empapado de verdad. Cuanto más mojado, menos champú necesitás.'],
+ ['2','2','Champú solo en cuero cabelludo','Cabeza colgando, no volcada adelante. Aplicá por rayas con la botella. Yemas, 30 segundos. No bajes la espuma: la que cae al enjuagar alcanza.'],
+ ['3','3','Enjuagá',''],
+ ['4','4','Acondicionador Sedal, solo el largo','De las orejas para abajo. Dos o tres nueces. No seas tacaña.'],
+ ['5','5','Desenredá con el producto puesto','Dedos o peine de púa ancha, siempre de las puntas hacia arriba.'],
+ ['6','6','Un minuto y enjuagá con agua tibia','Tibia, no caliente.'],
+ ['7','7','Salí chorreando','No escurras nada todavía.'],
+ ['8','8','Marcá la raya al costado','Con los dedos, ahora que está mojado. No la muevas en todo el día.'],
+ ['9','9','Crema Capilatis, pelo chorreando','<b>Moneda grande, o más.</b> Manos de rezo: crema entre las palmas, deslizás el mechón hacia abajo aplastándolo suave. Después rastrillás con los dedos hacia abajo.'],
+ ['10','10','Blotting con microfibra','Mechón sobre la palma, toalla encima, <b>presión recta hacia abajo</b>. Presionar, levantar, bajar, presionar. Nunca deslizar ni cerrar el puño. Objetivo: húmedo sin gotear.'],
+ ['11','11','Gel Fidelite, de medios a puntas','Manos de rezo y rastrillado hacia abajo. <b>Nada en el cuero cabelludo.</b> Generoso: si dudás, más.'],
+ ['12','12','Alisá la coronilla','Palmas mojadas, hacia atrás y hacia abajo. Esta zona no lleva gel.'],
+ ['13','13','Banding','3 a 5 secciones verticales. Colitas suaves cada 8 a 10 cm hacia abajo. Tensión suave. <b>Es lo que más alarga.</b>'],
+ ['14','14','Al aire, colgando, sin tocar','Nada de difusor, plopping ni recogerlo. No lo toques hasta que esté 100% seco.'],
+ ['15','15','Sacá las bandas','Recién cuando esté completamente seco.'],
+ ['16','16','El final depende del clima','<b>Día húmedo:</b> no toques la costra, es la protección.<br><b>Día seco:</b> dos gotas de argán entre las palmas, glaseás hacia abajo. Sin agarrar, sin puño.']
+];
+
+var PREPOO=['pp','+','Pre-poo de aceite de coco','Sobre pelo <b>seco</b>, de medios a puntas. Una cucharada derretida entre las manos. Una hora antes de la ducha.'];
+var MASK  =['4m','4','Mascarilla La Puissance, solo el largo','En lugar del acondicionador. De medios a puntas, <b>dejala 10 a 20 minutos</b>. Este día vas a necesitar un poco más de champú.'];
+var PROT  =['4p','4','Tratamiento de proteína, solo el largo','Mascarilla de reconstrucción o queratina, en lugar del acondicionador. De medios a puntas, <b>5 a 10 minutos, no más</b>. Reemplaza a la mascarilla hidratante de esta semana.'];
+
+function buildSteps(mode,withPrepoo){
+  var out=[];
+  if(mode!=='base'&&withPrepoo) out.push(PREPOO);
+  BASE.forEach(function(s){
+    if(s[0]!=='4'){ out.push(s); return; }
+    out.push(mode==='semanal'?MASK : mode==='proteina'?PROT : s);
+  });
+  return out;
+}
+
+/* ---------- home ---------- */
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function renderToday(){var d=new Date();
+  document.getElementById('today').textContent=DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()];}
+
+function plural(n,s,p){return n+' '+(n===1?s:p);}
+
+function statusRow(label,since,every){
+  if(since===null) return '<div class="status due"><span class="dot"></span><span><b>'+label+
+    ':</b> sin registrar todavía</span></div>';
+  if(since===0) return '<div class="status ok"><span class="dot"></span><span><b>'+label+
+    ':</b> hecha hoy</span></div>';
+  if(since>=every) return '<div class="status due"><span class="dot"></span><span><b>'+label+
+    ':</b> hace '+plural(since,'día','días')+', disponible</span></div>';
+  return '<div class="status ok"><span class="dot"></span><span><b>'+label+':</b> hace '+
+    plural(since,'día','días')+', disponible en '+plural(every-since,'día','días')+'</span></div>';
+}
+
+function pillFor(since,every){
+  if(since===null) return '<span class="pill p-warn">disponible</span>';
+  if(since===0) return '<span class="pill p-good">hecha hoy</span>';
+  if(since>=every) return '<span class="pill p-warn">disponible</span>';
+  return '<span class="pill p-good">en '+plural(every-since,'día','días')+'</span>';
+}
+
+function renderHome(){
+  renderToday();
+  var wSince=daysSince(S.lastWeekly),  wDue=(wSince===null||wSince>=7);
+  var pSince=daysSince(S.lastProtein), pDue=(pSince===null||pSince>=30);
+  var doneToday = (S.lastWeekly===ymd()||S.lastProtein===ymd());
+
+  document.getElementById('heroTitle').textContent='¿Qué hacés hoy?';
+  document.getElementById('heroSub').textContent =
+    pDue&&wDue ? 'Los tres están disponibles. Elegí el que te venga bien.' :
+    pDue       ? 'La proteína está disponible si querés hacerla hoy.' :
+    wDue       ? 'La mascarilla está disponible si querés hacerla hoy.' :
+                 'Mascarilla y proteína al día. Hoy va la rutina base.';
+
+  document.getElementById('statusBox').innerHTML =
+    statusRow('Mascarilla',wSince,7) + statusRow('Proteína',pSince,30);
+
+  function btn(mode,name,why,pill){
+    return '<button class="choice" onclick="start(\''+mode+'\',true)">'+
+      '<span class="arrow">›</span><div class="top"><span class="name">'+name+'</span>'+
+      (pill||'')+'</div><div class="why">'+why+'</div></button>';
+  }
+  var h='';
+  h+=btn('base','Lavado de siempre',
+        'Los 16 pasos base. Champú, acondicionador, crema, gel, banding.','');
+  h+=btn('semanal','Lavado + mascarilla',
+        'Pre-poo de coco una hora antes y mascarilla hidratante en vez del acondicionador.',
+        pillFor(wSince,7));
+  h+=btn('proteina','Lavado + proteína',
+        'Mascarilla de reconstrucción o queratina, 5 a 10 minutos. Cuenta también como la semanal.',
+        pillFor(pSince,30));
+  document.getElementById('choices').innerHTML=h;
+
+  document.getElementById('prepooNote').innerHTML =
+    '<div class="card"><small><b>Elegís vos.</b> Los tiempos son orientativos: si te salteás una semana no compenses después, no se acumula. El contador arranca de nuevo el día que la hacés.<br><br>'+
+    '<b>El pre-poo va una hora antes de la ducha.</b> Si ya estás por entrar, hacé el tratamiento igual y el pre-poo la próxima vez.</small></div>';
+
+  document.getElementById('undoBtn').style.display = doneToday ? 'block' : 'none';
+}
+
+/* ---------- run ---------- */
+var CUR=[];
+function start(mode,withPrepoo){
+  S.mode=mode; S.prepoo=!!withPrepoo; save();
+  CUR=buildSteps(mode,withPrepoo);
+  document.getElementById('home').style.display='none';
+  document.getElementById('run').style.display='block';
+  document.getElementById('runTitle').textContent =
+    mode==='semanal'?'Lavado + mascarilla': mode==='proteina'?'Lavado + proteína':'Lavado de siempre';
+  renderSteps(); window.scrollTo({top:0});
+}
+function goHome(){
+  document.getElementById('run').style.display='none';
+  document.getElementById('home').style.display='block';
+  renderHome(); window.scrollTo({top:0});
+}
+function renderSteps(){
+  var el=document.getElementById('steps'),h='';
+  CUR.forEach(function(s){
+    h+='<div class="step'+(s[0]==='pp'||s[0]==='4m'||s[0]==='4p'?' hl':'')+'">'+
+       '<div class="num">'+s[1]+'</div><div class="body">'+
+       '<div class="t">'+s[2]+'</div>'+(s[3]?'<div class="d">'+s[3]+'</div>':'')+'</div></div>';
+  });
+  el.innerHTML=h;
+  var b=document.getElementById('finishBtn');
+  b.textContent = (S.mode==='base') ? 'Volver al inicio'
+    : (S.mode==='proteina') ? 'Ya hice la proteína' : 'Ya hice la mascarilla';
+}
+function finish(){
+  if(S.mode==='semanal'||S.mode==='proteina'){
+    S.prevWeekly=S.lastWeekly; S.prevProtein=S.lastProtein;
+    S.lastWeekly=ymd();
+    if(S.mode==='proteina') S.lastProtein=ymd();
+  }
+  S.mode=null; save(); goHome();
+}
+function undoWeekly(){
+  S.lastWeekly=S.prevWeekly||null;
+  S.lastProtein=S.prevProtein||null;
+  save(); renderHome();
+}
+
+/* ---------- tabs ---------- */
+var tabs=document.querySelectorAll('nav button');
+tabs.forEach(function(b){
+  b.onclick=function(){
+    tabs.forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('on')});
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+/* ---------- boot ---------- */
+renderHome();
+</script>
+</body>
+</html>
